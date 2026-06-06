@@ -1,0 +1,19 @@
+[Unit]
+Description=Forex Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=david
+WorkingDirectory=/home/david/oanda_self_improvement
+ExecStart=/home/david/oanda_self_improvement/venv/bin/python -u engine/bot.py
+Restart=on-failure
+RestartSec=10
+WatchdogSec=300
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/david/oanda_self_improvement/.env
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

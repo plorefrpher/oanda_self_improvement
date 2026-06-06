@@ -1,0 +1,61 @@
+# Promotion gates using composite fitness score
+
+promotion_gates:
+  backtest_to_optimise:
+    min_fitness: 0.4
+    min_profit_factor: 1.0
+    min_sharpe: 0.3
+    min_trades: 50
+  optimise_to_demo:
+    min_fitness: 0.6
+    min_wfe: 0.5
+    min_sharpe: 0.5
+    min_sortino: 0.5
+    max_mc_risk_of_ruin: 0.15
+    min_mc_prob_profit: 0.60
+    max_signal_correlation: 0.6
+    max_cpcv_prob_of_loss: 0.50
+    min_cpcv_deflated_sharpe: 0.0
+  demo_to_live:
+    min_weeks: 2
+    max_sharpe_divergence_pct: 30
+    max_drawdown_multiplier: 2.0
+    min_profit_factor: 1.3
+
+retirement:
+  stagnant_cycles: 5
+  fitness_floor: 0.15
+  max_mc_risk_of_ruin: 0.30
+  max_consecutive_losing_weeks: 3
+
+per_pair_gates:
+  param_optimize:
+    min_fitness: 0.05
+  session_optimize:
+    min_fitness: 0.10
+  add_confluence:
+    min_fitness: 0.15
+  regime_filter:
+    min_fitness: 0.15
+  meta_label:
+    min_fitness: 0.20
+  walk_forward:
+    max_mc_risk_of_ruin: 0.30
+  cpcv_validate:
+    max_prob_of_loss: 0.70
+
+auto_approve:
+  ema_period_delta: 5
+  atr_multiplier_delta: 0.3
+  instrument_scoring_within_universe: true
+  regime_posture_shifts: true
+  early_lifecycle_promotions: true
+  early_lifecycle_retirements: true
+
+human_approval_required:
+  promotion_to_demo_testing: true
+  promotion_to_live_ready: true
+  demo_live_strategy_logic_changes: true
+  risk_parameter_modifications: true
+  demo_live_retirements: true
+  resume_after_auto_pause: true

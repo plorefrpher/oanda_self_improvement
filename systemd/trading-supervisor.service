@@ -1,0 +1,12 @@
+[Unit]
+Description=Trading Supervisor — Daily Improvement
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=david
+WorkingDirectory=/home/david/oanda_self_improvement
+ExecStart=/home/david/oanda_self_improvement/venv/bin/python supervisor.py --mode daily
+EnvironmentFile=/home/david/oanda_self_improvement/.env
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=1800

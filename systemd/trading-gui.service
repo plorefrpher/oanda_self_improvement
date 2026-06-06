@@ -1,0 +1,16 @@
+[Unit]
+Description=Trading System GUI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=david
+WorkingDirectory=/home/david/oanda_self_improvement
+ExecStart=/home/david/oanda_self_improvement/venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8002
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=/home/david/oanda_self_improvement/.env
+
+[Install]
+WantedBy=multi-user.target

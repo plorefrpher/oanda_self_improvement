@@ -1,0 +1,18 @@
+[Unit]
+Description=Strategy Research Engine — Continuous Discovery
+After=network-online.target
+
+[Service]
+Type=notify
+User=david
+WorkingDirectory=/home/david/oanda_self_improvement
+ExecStart=/home/david/oanda_self_improvement/venv/bin/python -u supervisor.py --mode research
+Restart=on-failure
+RestartSec=30
+WatchdogSec=600
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/david/oanda_self_improvement/.env
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target

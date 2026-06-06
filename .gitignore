@@ -1,0 +1,9 @@
+
+# --- excluded from backup: caches, logs, runtime db, secrets ---
+.cache/
+*.log
+logs/
+trading.db
+trading.db-shm
+trading.db-wal
+.env

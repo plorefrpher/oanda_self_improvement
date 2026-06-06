@@ -1,0 +1,16 @@
+[Unit]
+Description=Trading Telegram Bot
+After=network-online.target
+
+[Service]
+Type=simple
+User=david
+WorkingDirectory=/home/david/oanda_self_improvement
+ExecStart=/home/david/oanda_self_improvement/venv/bin/python -u telegram_bot/bot.py
+Restart=on-failure
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/david/oanda_self_improvement/.env
+
+[Install]
+WantedBy=multi-user.target

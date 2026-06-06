@@ -1,0 +1,9 @@
+[Unit]
+Description=Hourly Risk Check
+
+[Timer]
+OnBootSec=300
+OnUnitActiveSec=3600
+
+[Install]
+WantedBy=timers.target

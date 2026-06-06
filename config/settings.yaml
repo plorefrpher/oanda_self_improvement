@@ -1,0 +1,154 @@
+# Trading System Configuration
+
+oanda:
+  environment: demo
+  granularity: M15
+  poll_interval_seconds: 900  # 15 minutes
+
+pairs:
+  majors:
+    - EUR_USD
+    - GBP_USD
+    - USD_JPY
+    - USD_CHF
+    - AUD_USD
+    - USD_CAD
+    - NZD_USD
+  crosses:
+    - EUR_GBP
+    - EUR_JPY
+    - GBP_JPY
+    - EUR_AUD
+    - EUR_CAD
+    - EUR_NZD
+    - GBP_AUD
+    - GBP_CAD
+    - GBP_NZD
+    - AUD_JPY
+    - NZD_JPY
+    - CAD_JPY
+    - CHF_JPY
+    - AUD_NZD
+    - AUD_CAD
+  metals:
+    - XAU_USD
+    - XAG_USD
+  indices:
+    - UK100_GBP
+    - US30_USD
+    - SPX500_USD
+    - NAS100_USD
+    - DE30_EUR
+    - JP225_USD
+  commodities:
+    - BCO_USD
+    - WTICO_USD
+    - NATGAS_USD
+  bonds:
+    - USB10Y_USD
+    - UK10YB_GBP
+  universe:
+    # Majors
+    - EUR_USD
+    - GBP_USD
+    - USD_JPY
+    - USD_CHF
+    - AUD_USD
+    - USD_CAD
+    - NZD_USD
+    # Crosses
+    - EUR_GBP
+    - EUR_JPY
+    - GBP_JPY
+    - EUR_AUD
+    - EUR_CAD
+    - EUR_NZD
+    - GBP_AUD
+    - GBP_CAD
+    - GBP_NZD
+    - AUD_JPY
+    - NZD_JPY
+    - CAD_JPY
+    - CHF_JPY
+    - AUD_NZD
+    - AUD_CAD
+    # Metals
+    - XAU_USD
+    - XAG_USD
+    # Indices
+    - UK100_GBP
+    - US30_USD
+    - SPX500_USD
+    - NAS100_USD
+    - DE30_EUR
+    - JP225_USD
+    # Commodities
+    - BCO_USD
+    - WTICO_USD
+    - NATGAS_USD
+    # Bonds
+    - USB10Y_USD
+    - UK10YB_GBP
+  max_active: 15
+
+sessions:
+  london:
+    start_utc: "07:00"
+    end_utc: "16:00"
+  new_york:
+    start_utc: "12:00"
+    end_utc: "21:00"
+  overlap:
+    start_utc: "12:00"
+    end_utc: "16:00"
+  asian:
+    start_utc: "00:00"
+    end_utc: "09:00"
+
+risk:
+  max_risk_per_trade_pct: 2.0
+  max_total_risk_pct: 6.0
+  max_drawdown_pct: 15.0
+  max_single_pair_exposure_pct: 50.0
+  default_atr_sl_multiplier: 1.0
+  default_atr_tp_multiplier: 2.0
+  account_currency: GBP
+
+portfolio:
+  min_strategies_active: 3
+  min_strategy_families: 2
+  strategy_families:
+    - trend_following
+    - mean_reversion
+    - breakout
+
+backtesting:
+  min_history_months: 6
+  walk_forward:
+    in_sample_weeks: 5
+    out_of_sample_weeks: 1
+    min_wfe: 0.5
+    optuna_trials: 200
+  min_trades_for_significance: 30
+
+instrument_scoring:
+  weights:
+    spread_to_atr: 0.4
+    adx_strength: 0.2
+    hurst_exponent: 0.2
+    volatility: 0.2
+  min_observation_weeks: 2
+
+improvement:
+  daily_cycle_utc: "22:00"
+  health_check_interval_sec: 300
+  risk_check_interval_sec: 3600
+
+logging:
+  level: INFO
+  trades_log: logs/trades.log
+  errors_log: logs/errors.log
+  performance_log: logs/performance.log
+  system_log: logs/system.log
+  max_bytes: 10485760  # 10 MB
+  backup_count: 5
